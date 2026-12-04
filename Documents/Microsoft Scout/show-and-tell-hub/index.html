@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AISKILLSNAV | Show and Tell Resource Hub</title>
+    <style>
+      :root {
+        --page-bg: #071a2f;
+        --text-dark: #0f2c4d;
+        --text-muted: #495e77;
+        --panel-bg: #f2f4f7;
+        --border: rgba(10, 26, 47, 0.12);
+        --card-bg: #ffffff;
+        --accent: #0f7fa8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+        color: var(--text-dark);
+        background: var(--page-bg);
+      }
+
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 22px 18px 30px;
+      }
+
+      .frame {
+        border-radius: 12px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(320px, 42%) 1fr;
+        min-height: 270px;
+      }
+
+      .hero-left {
+        background: var(--panel-bg);
+        padding: clamp(18px, 3vw, 32px);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .kicker {
+        margin: 0 0 18px;
+        letter-spacing: 0.22em;
+        font-size: 0.83rem;
+        font-weight: 700;
+        color: #233a58;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 5.2vw, 4.1rem);
+        line-height: 1.03;
+        color: #122f52;
+      }
+
+      h1 .accent {
+        color: var(--accent);
+      }
+
+      .subtitle {
+        margin: 14px 0 0;
+        color: var(--text-muted);
+        font-size: clamp(1rem, 1.5vw, 1.35rem);
+        max-width: 24ch;
+        line-height: 1.26;
+      }
+
+      .hero-right {
+        min-height: 270px;
+        margin: 10px 10px 10px 0;
+        border-radius: 14px;
+        border: 2px solid rgba(255, 255, 255, 0.72);
+        overflow: hidden;
+        background:
+          linear-gradient(90deg, rgba(7, 26, 47, 0.2) 0%, rgba(7, 26, 47, 0.05) 18%, rgba(7, 26, 47, 0) 38%),
+          url("./hero-intro.jpg") center 66% / cover no-repeat;
+      }
+
+      .resources {
+        margin-top: 0;
+        padding: 16px;
+        background: transparent;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--card-bg);
+        padding: 12px 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .card.clickable {
+        cursor: pointer;
+        transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+      }
+
+      .card.clickable:hover,
+      .card.clickable:focus-visible {
+        transform: translateY(-2px);
+        border-color: rgba(15, 127, 168, 0.55);
+        box-shadow: 0 10px 20px rgba(15, 44, 77, 0.16);
+        outline: none;
+      }
+
+      .thumb {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid rgba(15, 44, 77, 0.1);
+        background: #e9eff4;
+      }
+
+      .card h2 {
+        margin: 0;
+        font-size: 1.08rem;
+      }
+
+      .meta {
+        margin: 0;
+        display: inline-flex;
+        width: fit-content;
+        padding: 4px 8px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: #29536a;
+        background: #e6f4f8;
+      }
+
+      .card p {
+        margin: 0;
+        color: #5a6f86;
+        font-size: 0.95rem;
+        line-height: 1.45;
+      }
+
+      .card a {
+        margin-top: auto;
+        color: var(--accent);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .card a + a {
+        margin-top: 2px;
+        font-weight: 500;
+        font-size: 0.92rem;
+      }
+
+      .card .coming-soon {
+        margin-top: auto;
+        color: #5a6f86;
+        font-weight: 600;
+      }
+
+      .card a:hover,
+      .card a:focus-visible {
+        text-decoration: underline;
+      }
+
+      footer {
+        margin-top: 20px;
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 0.84rem;
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-right {
+          min-height: 190px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="frame" aria-label="Project showcase">
+        <section class="hero" aria-label="Intro">
+          <div class="hero-left">
+            <p class="kicker">Global skilling · GSAI upskilling</p>
+            <h1>Start with <span class="accent">One Thing</span></h1>
+            <p class="subtitle">You do not need a big AI strategy to get started. You just need one thing.</p>
+          </div>
+          <div class="hero-right" aria-hidden="true"></div>
+        </section>
+
+        <section class="resources" aria-label="Project links">
+          <div class="grid">
+            <article class="card clickable" role="link" tabindex="0" data-url="https://wbnations.github.io/Jukebox_Ignite/" aria-label="Open SkillsQuest Ignite Jukebox">
+              <img class="thumb" src="./project-jukebox.webp" alt="SkillsQuest Ignite Jukebox preview" />
+              <p class="meta">Project 1</p>
+              <h2>SkillsQuest Ignite Jukebox</h2>
+              <p>Build your AI learning mix with a quick guided playlist flow.</p>
+              <a href="https://wbnations.github.io/Jukebox_Ignite/" target="_blank" rel="noopener noreferrer">Open project</a>
+              <a href="https://www.instagram.com/microsoftlearn/reel/Df8n4THB0lH/?hl=en" target="_blank" rel="noopener noreferrer">Instagram mention</a>
+            </article>
+
+            <article class="card clickable" role="link" tabindex="0" data-url="https://aiskillsnav.github.io/eitr/" aria-label="Open Elephant in the Room">
+              <img class="thumb" src="./project-eitr.png" alt="Elephant in the Room thumbnail" />
+              <p class="meta">Project 2</p>
+              <h2>Elephant in the Room</h2>
+              <p>Showcase site and meeting-ready resources for EITR.</p>
+              <a href="https://aiskillsnav.github.io/eitr/" target="_blank" rel="noopener noreferrer">Open project</a>
+            </article>
+
+            <article class="card clickable" role="link" tabindex="0" data-url="https://gagamap.com/" aria-label="Open GagaMap">
+              <img class="thumb" src="./project-gagamap.png" alt="GagaMap app preview" />
+              <p class="meta">Project 3</p>
+              <h2>GagaMap</h2>
+              <p>Find pits, events, and active local play with map-based discovery.</p>
+              <a href="https://gagamap.com/" target="_blank" rel="noopener noreferrer">Open project</a>
+            </article>
+
+            <article class="card clickable" role="link" tabindex="0" data-url="#gagablitz-coming-soon" aria-label="GagaBlitz coming soon">
+              <img class="thumb" src="./project-gagablitz.png" alt="GagaBlitz gameplay preview" />
+              <p class="meta">Project 4</p>
+              <h2>GagaBlitz</h2>
+              <p>Fast arcade-style Gaga pit gameplay and live action controls.</p>
+              <span class="coming-soon" id="gagablitz-coming-soon">Link coming soon</span>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <footer>Start with One Thing | GSAI Upskilling | William Nations</footer>
+    </main>
+    <script>
+      const clickableCards = document.querySelectorAll(".card.clickable[data-url]");
+      for (const card of clickableCards) {
+        const url = card.getAttribute("data-url");
+        if (!url) continue;
+
+        const openCard = () => {
+          if (url.startsWith("#")) {
+            const target = document.querySelector(url);
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+          window.open(url, "_blank", "noopener,noreferrer");
+        };
+
+        card.addEventListener("click", (event) => {
+          if (event.target.closest("a")) return;
+          openCard();
+        });
+
+        card.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openCard();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
