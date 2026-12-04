@@ -180,6 +180,10 @@
         font-weight: 600;
       }
 
+      .card.featured-wide {
+        grid-column: 1 / -1;
+      }
+
       .card a:hover,
       .card a:focus-visible {
         text-decoration: underline;
@@ -216,15 +220,6 @@
 
         <section class="resources" aria-label="Project links">
           <div class="grid">
-            <article class="card clickable" role="link" tabindex="0" data-url="https://aiskillsnav.github.io/OneThing/" aria-label="Open Find your One Thing">
-              <img class="thumb" src="./hero-intro.jpg" alt="Find your One Thing launchpad preview" />
-              <p class="meta">Featured</p>
-              <h2>Find your One Thing</h2>
-              <p>Identify one task to hand off to AI, generate a launch code, and send it into the galaxy.</p>
-              <a href="https://aiskillsnav.github.io/OneThing/" target="_blank" rel="noopener noreferrer">Open launchpad</a>
-              <a href="https://aiskillsnav.github.io/OneThing/galaxy.html" target="_blank" rel="noopener noreferrer">View galaxy</a>
-            </article>
-
             <article class="card clickable" role="link" tabindex="0" data-url="https://wbnations.github.io/Jukebox_Ignite/" aria-label="Open SkillsQuest Ignite Jukebox">
               <img class="thumb" src="./project-jukebox.webp" alt="SkillsQuest Ignite Jukebox preview" />
               <p class="meta">Project 1</p>
@@ -258,6 +253,15 @@
               <p>Fast arcade-style Gaga pit gameplay and live action controls.</p>
               <a href="./gagablitz-demo.mp4" target="_blank" rel="noopener noreferrer">Watch screen recording</a>
               <a href="./gagablitz-architecture.png" target="_blank" rel="noopener noreferrer">Architecture diagram</a>
+            </article>
+
+            <article class="card clickable featured-wide" role="link" tabindex="0" data-url="https://aiskillsnav.github.io/OneThing/" aria-label="Open Find your One Thing">
+              <img class="thumb" src="./hero-intro.jpg" alt="Find your One Thing launchpad preview" />
+              <p class="meta">Featured</p>
+              <h2>Find your One Thing</h2>
+              <p>Identify one task to hand off to AI, generate a launch code, and send it into the galaxy.</p>
+              <a href="https://aiskillsnav.github.io/OneThing/" target="_blank" rel="noopener noreferrer">Open launchpad</a>
+              <a href="https://aiskillsnav.github.io/OneThing/galaxy.html" target="_blank" rel="noopener noreferrer">View galaxy</a>
             </article>
           </div>
         </section>
